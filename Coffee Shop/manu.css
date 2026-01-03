@@ -1,0 +1,113 @@
+/* filepath: style.css */
+/* Purpose: warm, modern UI for Brew Haven and the modal menu */
+/* Use fonts from index.php */
+:root{
+  --bg:#f8f5f2;
+  --accent:#c3986b;
+  --dark:#3e2723;
+  --panel:#fff;
+  --muted:#7a5a4a;
+  --glass: rgba(255,255,255,0.85);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:"Open Sans",system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+  background:var(--bg);
+  color:var(--dark);
+  -webkit-font-smoothing:antialiased;
+}
+
+/* Layout */
+.container{max-width:1100px;margin:0 auto;padding:0 1rem}
+.header-inner{display:flex;align-items:center;justify-content:space-between;padding:1rem 0}
+.brand{font-family:"Playfair Display",serif;font-size:1.35rem;color:var(--dark)}
+
+/* Nav */
+.main-nav ul{list-style:none;display:flex;gap:1rem;margin:0;padding:0;align-items:center}
+.main-nav a, .nav-button{
+  background:none;border:none;color:var(--dark);text-decoration:none;font-weight:600;padding:0.5rem 0.6rem;border-radius:6px;cursor:pointer;
+}
+.nav-button{background:transparent}
+.nav-button:hover, .main-nav a:hover{color:var(--accent)}
+
+/* Hero */
+.hero{padding:4rem 0;background:
+linear-gradient(180deg, rgba(78,52,46,0.06), rgba(78,52,46,0.02));
+}
+.hero-inner{padding:3rem 0;text-align:center}
+.hero h1{font-family:"Playfair Display",serif;font-size:2.6rem;margin:0 0 0.5rem}
+.hero p{color:var(--muted);margin:0 0 1rem}
+.cta{display:inline-block;padding:0.6rem 1rem;background:var(--accent);color:#fff;border-radius:999px;text-decoration:none;font-weight:600}
+
+/* Content */
+.content{padding:2rem 0}
+
+/* Modal overlay */
+.modal{
+  position:fixed;inset:0;display:none;align-items:center;justify-content:center;z-index:1200;
+  transition:opacity 240ms ease;
+}
+.modal[aria-hidden="false"]{display:flex}
+
+/* backdrop */
+.modal-backdrop{
+  position:fixed;inset:0;background:rgba(18,18,18,0.45);backdrop-filter:blur(2px);
+}
+
+/* panel */
+.modal-panel{
+  position:relative;z-index:1300;width:min(1100px,96%);max-height:88vh;overflow:auto;border-radius:14px;background:var(--panel);
+  box-shadow:0 20px 40px rgba(10,10,10,0.18);transform:translateY(10px);animation:pop 240ms ease;
+}
+@keyframes pop{from{opacity:0;transform:translateY(24px) scale(0.98)}to{opacity:1;transform:none}}
+
+/* close button */
+.modal-close{
+  position:absolute;top:12px;right:12px;background:transparent;border:none;font-size:1.05rem;padding:0.5rem;cursor:pointer;color:var(--muted)
+}
+.modal-close:hover{color:var(--dark)}
+
+/* modal content */
+.modal-content{padding:2.4rem 2.4rem 3rem;outline:none}
+.menu-header{text-align:left;margin-bottom:0.6rem}
+.menu-header h2{font-family:"Playfair Display",serif;margin:0;font-size:1.6rem}
+.menu-sub{color:var(--muted);margin:0.35rem 0 1.2rem}
+
+/* grid */
+.menu-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.25rem}
+@media (max-width:800px){ .menu-grid{grid-template-columns:1fr} }
+
+/* category */
+.menu-category{background:linear-gradient(180deg,#fff, #fff);padding:1rem;border-radius:10px;border:1px solid rgba(60,40,30,0.04)}
+.menu-category h3{margin:0 0 0.6rem;font-size:1.05rem;color:var(--dark)}
+
+/* items */
+.items{display:flex;flex-direction:column;gap:0.6rem}
+.menu-item{display:flex;justify-content:space-between;align-items:center;padding:0.6rem;border-radius:8px;transition:background 180ms;cursor:default}
+.menu-item:hover{background:linear-gradient(90deg, rgba(196,152,107,0.05), rgba(0,0,0,0.01))}
+.item-info{max-width:70%}
+.item-name{margin:0;font-weight:700}
+.item-desc{margin:0;color:var(--muted);font-size:0.95rem}
+
+/* buy area */
+.item-buy{display:flex;flex-direction:column;align-items:flex-end;gap:0.45rem}
+.price{font-weight:700;color:var(--dark)}
+.add-btn{background:transparent;border:1px solid var(--accent);color:var(--accent);padding:0.35rem 0.6rem;border-radius:8px;cursor:pointer;font-weight:600}
+.add-btn:hover{background:var(--accent);color:#fff}
+
+/* menu footer */
+.menu-footer{margin-top:1rem;padding-top:1rem;border-top:1px dashed rgba(60,40,30,0.06);display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.menu-actions{display:flex;gap:0.6rem}
+.btn-primary{padding:0.6rem 0.9rem;background:var(--accent);color:#fff;border-radius:8px;text-decoration:none;font-weight:700}
+.btn-secondary{padding:0.55rem 0.8rem;background:transparent;border:1px solid rgba(60,40,30,0.06);border-radius:8px;cursor:pointer}
+
+/* loader */
+.loader{color:var(--muted);padding:2rem;text-align:center}
+
+/* footer */
+.site-footer{padding:1.2rem 0;text-align:center;color:var(--muted);font-size:0.95rem;border-top:1px solid rgba(60,40,30,0.03)}
+
+

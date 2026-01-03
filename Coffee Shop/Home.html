@@ -1,0 +1,604 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Nethu Coffee</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+
+  <!-- ✅ Font Awesome Icons -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+    integrity="sha512-KfkfwYDsLkIlwQp6LFnl8zNdLGxu9YAA1QvwINks4PhcElQSvqcyVLLD9aMhXd13uQjoXtEKNosOWaZqXgel0g=="
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  />
+
+  <style>
+    :root{
+      --bg:#faf8f6;
+      --accent:#f5f5f5;
+      --text:#222;
+      --muted:#6b6b6b;
+      --white:#fff;
+      --overlay: rgba(12,12,12,0.45);
+      --max-width:1200px;
+      --primary:#5c3c28;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0}
+    body{
+      font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background:var(--bg);
+      color:var(--text);
+      line-height:1.5;
+      -webkit-font-smoothing:antialiased;
+    }
+
+    /* ---------- Header ---------- */
+    header.site-header{
+      background:var(--white);
+      border-bottom:1px solid #eee;
+      position:sticky;
+      top:0;
+      z-index:50;
+    }
+    .topbar{
+      max-width:var(--max-width);
+      margin:0 auto;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:14px 22px;
+    }
+    .logo{
+      font-family:Merriweather, serif;
+      font-weight:700;
+      font-size:22px;
+      letter-spacing:0.5px;
+      color:var(--primary);
+      text-decoration:none;
+    }
+    nav.main-nav{
+      display:flex;
+      justify-content:center;
+      flex:1;
+    }
+    nav.main-nav ul{
+      list-style:none;
+      margin:0;
+      padding:0;
+      display:flex;
+      gap:26px;
+      align-items:center;
+      font-weight:600;
+      letter-spacing:0.5px;
+    }
+    nav.main-nav a{
+      position: relative;
+      text-decoration: none;
+      color: var(--text);
+      padding: 8px;
+      transition: color .25s ease;
+    }
+    nav.main-nav a:hover{
+      color: var(--primary);
+    }
+    nav.main-nav a:hover::after {
+      width: 100%;
+    }
+    nav.main-nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 2px;
+      width: 0%;
+      height: 2px;
+      background: var(--primary);
+      transition: width .3s ease;
+    }
+    .header-right{
+      display:flex;
+      align-items:center;
+      gap:14px;
+    }
+    .icon-btn{
+      width:38px;
+      height:38px;
+      border-radius:6px;
+      border:1px solid #eee;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      background:#fff;
+      color:#333;
+      font-size:18px;
+      cursor:pointer;
+      transition:background .3s, transform .2s;
+    }
+    .icon-btn:hover{
+      background:#f1f1f1;
+      transform:scale(1.05);
+    }
+
+    /* ---------- Hero ---------- */
+    .hero{
+      position:relative;
+      min-height:64vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      overflow:hidden;
+    }
+    .carousel{
+      width:100%;
+      height:100%;
+      position:relative;
+      display:flex;
+      align-items:stretch;
+    }
+    .slide{
+      position:absolute;
+      inset:0;
+      background-size:cover;
+      background-position:center;
+      transition:opacity .9s cubic-bezier(.2,.9,.3,1);
+      opacity:0;
+      z-index:0;
+    }
+    .slide.is-active{opacity:1;z-index:1;}
+    .slide::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:var(--overlay);
+      pointer-events:none;
+    }
+    .hero-content{
+      position:relative;
+      z-index:2;
+      width:100%;
+      max-width:var(--max-width);
+      padding:48px 24px;
+      display:flex;
+      margin-top: 15%;
+      margin-left: 22%;
+      align-items:flex-end;
+      min-height:64vh;
+    }
+    .hero-copy{
+      max-width:720px;
+      color:#fff;
+      text-shadow:0 6px 20px rgba(0,0,0,0.35);
+      transform: translateY(-80px);
+    }
+    .kicker{
+      color:rgba(255,255,255,0.85);
+      font-size:14px;
+      letter-spacing:1.6px;
+      text-transform:uppercase;
+      margin-bottom:8px;
+    }
+    h1{
+      margin:0 0 12px;
+      font-family:Merriweather,serif;
+      font-weight:700;
+      font-size:48px;
+      line-height:1.03;
+    }
+    p.lead{
+      margin:0 0 22px;
+      color:rgba(255,255,255,0.92);
+      font-size:18px;
+    }
+    .cta{
+      display:inline-block;
+      background:#fff;
+      color:#000;
+      padding:14px 26px;
+      border-radius:4px;
+      text-decoration:none;
+      font-weight:600;
+      box-shadow:0 8px 24px rgba(2,8,14,0.28);
+      transition:transform .15s ease;
+    }
+    .cta:hover{transform:translateY(-2px)}
+
+    /* ---------- Category Section ---------- */
+    .categories {
+      background: #fff;
+      padding: 80px 20px;
+    }
+    .categories h2 {
+      text-align: center;
+      font-family: Merriweather, serif;
+      font-size: 36px;
+      margin-bottom: 50px;
+      color: var(--primary);
+    }
+    .category-container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+    }
+    .category-card {
+      background: #fafafa;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.1);
+      text-align: center;
+      transition: transform .3s, box-shadow .3s;
+    }
+    .category-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+    .category-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+    .category-card h3 {
+      font-size: 22px;
+      margin: 18px 0 8px;
+      color: #333;
+    }
+    .category-card p {
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+    .shop-btn {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 5px;
+      margin-bottom: 20px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: background .3s;
+    }
+    .shop-btn:hover {
+      background: #3e2618;
+    }
+
+    /* ---------- Carousel Controls ---------- */
+    .arrow{
+      position:absolute;
+      top:50%;
+      transform:translateY(-50%);
+      z-index:5;
+      background:rgba(255,255,255,0.95);
+      border:0;
+      width:54px;
+      height:54px;
+      border-radius:4px;
+      box-shadow:0 6px 20px rgba(0,0,0,0.12);
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      cursor:pointer;
+    }
+    .arrow-left{left:18px}
+    .arrow-right{right:18px}
+    .arrow svg{width:20px;height:20px;color:#000}
+    .indicators{
+      position:absolute;
+      left:50%;
+      transform:translateX(-50%);
+      bottom:18px;
+      display:flex;
+      gap:8px;
+      z-index:6;
+    }
+    .dot{
+      width:12px;
+      height:12px;
+      border-radius:999px;
+      background:rgba(255,255,255,0.5);
+      border:1px solid rgba(255,255,255,0.9);
+      cursor:pointer;
+    }
+    .dot.is-active{background:#fff;transform:scale(1.05)}
+
+    /* ---------- Coffee & Cake Section ---------- */
+    .coffee-cakes {
+      background: var(--accent);
+      padding: 80px 20px;
+    }
+    .coffee-cakes h2 {
+      text-align: center;
+      font-family: Merriweather, serif;
+      font-size: 36px;
+      margin-bottom: 50px;
+      color: var(--primary);
+    }
+    .cakes-container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+    }
+    .cake-card {
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.1);
+      text-align: center;
+      transition: transform .3s, box-shadow .3s;
+    }
+    .cake-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+    .cake-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+    .cake-card h3 {
+      font-size: 22px;
+      margin: 18px 0 8px;
+      color: #333;
+    }
+    .cake-card p {
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    @media (max-width:900px){
+      h1{font-size:34px}
+    }
+
+    /* ---------- Footer ---------- */
+    footer {
+      background: var(--primary);
+      color: #fff;
+      padding: 50px 20px 20px;
+    }
+    .footer-container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 40px;
+    }
+    .footer-column h3 {
+      font-family: Merriweather, serif;
+      margin-bottom: 20px;
+      font-size: 22px;
+    }
+    .footer-column ul {
+      list-style: none;
+      padding: 0;
+    }
+    .footer-column ul li {
+      margin-bottom: 10px;
+    }
+    .footer-column ul li a {
+      color: #fff;
+      text-decoration: none;
+      transition: color .3s;
+    }
+    .footer-column ul li a:hover {
+      color: #d4b595;
+    }
+    .social-icons {
+      display: flex;
+      gap: 15px;
+      margin-top: 15px;
+    }
+    .social-icons a {
+      color: #fff;
+      font-size: 22px;
+      transition: color .3s;
+    }
+    .social-icons a:hover {
+      color: #d4b595;
+    }
+    .footer-bottom {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 14px;
+      color: #eee;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="topbar">
+      <a href="#" class="logo">Nethu Brew</a>
+      <nav class="main-nav">
+        <ul>
+          <li><a href="#">Shop</a></li>
+          <li><a href="bestsellers.php">Best Sellers</a></li>
+          <li><a href="subscriptions.php">Subscriptions</a></li>
+          <li><a href="locations.php">Locations</a></li>
+        </ul>
+      </nav>
+      <div class="header-right">
+        <a href="#" class="icon-btn" title="Search"><i class="fa-solid fa-magnifying-glass"></i></a>
+        <a href="login.php" class="icon-btn" title="Login"><i class="fa-solid fa-user"></i></a>
+        <a href="cart.php" class="icon-btn" title="Cart"><i class="fa-solid fa-cart-shopping"></i></a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="carousel" id="carousel">
+      <article class="slide is-active"
+        data-title="Costa Rica Tarrazú La Lia Natural"
+        data-sub="Experience This Exceptional Natural Processed Coffee with Notes of Caramel, Strawberry, and Hibiscus"
+        style="background-image:url('https://i.pinimg.com/736x/9d/51/cd/9d51cdadd0b2d1a6293da21c864f2ca0.jpg');">
+      </article>
+
+      <article class="slide"
+        data-title="Ethiopia Yirgacheffe — Bright & Floral"
+        data-sub="Delicate florals and citrus notes. Filter friendly and vibrant."
+        style="background-image:url('https://i.pinimg.com/1200x/c4/73/7e/c4737e013a673e196416210867f9b1f8.jpg');">
+      </article>
+
+      <article class="slide"
+        data-title="Colombia Huila — Balanced & Sweet"
+        data-sub="Sweet chocolate and caramel with a creamy body."
+        style="background-image:url('https://i.pinimg.com/736x/ad/b2/f4/adb2f4d0d891541aa1c636899399b942.jpg');">
+      </article>
+
+      <div class="hero-content">
+        <div class="hero-copy">
+          <div class="kicker">Featured</div>
+          <h1 id="hero-heading">Costa Rica Tarrazú La Lia Natural</h1>
+          <p class="lead">Experience This Exceptional Natural Processed Coffee with Notes of Caramel, Strawberry, and Hibiscus</p>
+          <a class="cta" href="#">Shop Costa Rica</a>
+        </div>
+      </div>
+
+      <button class="arrow arrow-left" id="prevBtn" aria-label="Previous slide">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>
+      </button>
+      <button class="arrow arrow-right" id="nextBtn" aria-label="Next slide">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </button>
+      <div class="indicators" id="indicators"></div>
+    </div>
+  </section>
+
+  <!-- Category Section -->
+  <section class="categories">
+    <h2>Explore Our Coffee Collection</h2>
+    <div class="category-container">
+      <div class="category-card">
+        <img src="https://i.pinimg.com/1200x/b2/c9/15/b2c915a32b226dcc3424fffa8eee7f3d.jpg" alt="Coffee">
+        <h3>Coffee</h3>
+        <p>Discover our finest range of freshly roasted coffee beans.</p>
+        <a href="#" class="shop-btn">Shop Now</a>
+      </div>
+      <div class="category-card">
+        <img src="https://i.pinimg.com/736x/fb/56/46/fb56461c72acc88db3e59f7fe7dbef6f.jpg" alt="Coffee Machines">
+        <h3>Coffee Machines</h3>
+        <p>Find the perfect coffee maker to match your lifestyle.</p>
+        <a href="#" class="shop-btn">Shop Now</a>
+      </div>
+      <div class="category-card">
+        <img src="https://i.pinimg.com/736x/c3/d9/0a/c3d90a9f3e84651587fcb76260d01738.jpg" alt="Coffee Grinders">
+        <h3>Coffee Grinders</h3>
+        <p>Grind your beans to perfection with our precision grinders.</p>
+        <a href="#" class="shop-btn">Shop Now</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ✅ Coffee & Cake Section -->
+  <section class="coffee-cakes">
+    <h2>Coffee & Cake Delights</h2>
+    <div class="cakes-container">
+      <div class="cake-card">
+        <img src="https://i.pinimg.com/1200x/f8/60/fd/f860fd21c0e685810642fc166c73be10.jpg" alt="Coffee Cakes">
+        <h3>Coffee Cakes</h3>
+        <p>Perfectly paired with your favorite brew — sweet, soft, and rich.</p>
+        <a href="#" class="shop-btn">Shop Now</a>
+      </div>
+      <div class="cake-card">
+        <img src="https://i.pinimg.com/736x/14/9d/ca/149dca23eb2eca81a1f4973fcc95334e.jpg" alt="Pastries">
+        <h3>Pastries</h3>
+        <p>Freshly baked pastries to brighten your coffee moments.</p>
+        <a href="#" class="shop-btn">Shop Now</a>
+      </div>
+      <div class="cake-card">
+        <img src="https://i.pinimg.com/736x/19/05/a6/1905a6976ffdc9dc19e16c29ed41a646.jpg" alt="Desserts">
+        <h3>Desserts</h3>
+        <p>Delightful desserts crafted to complement your coffee perfectly.</p>
+        <a href="#" class="shop-btn">Shop Now</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ✅ Footer -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-column">
+        <h3>Nethu Brew</h3>
+        <p>Your favorite destination for premium coffee and desserts.</p>
+        <div class="social-icons">
+          <a href="#"><i class="fa-brands fa-facebook"></i></a>
+          <a href="#"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#"><i class="fa-brands fa-twitter"></i></a>
+          <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+        </div>
+      </div>
+      <div class="footer-column">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="#">Shop</a></li>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Menu</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>Visit Us</h3>
+        <p>123 Coffee Lane<br>Colombo, Sri Lanka</p>
+        <p>Open: 7AM - 9PM Daily</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2025 Nethu Brew. All rights reserved.
+    </div>
+  </footer>
+
+  <!-- Carousel Script -->
+  <script>
+    (function(){
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const heading = document.getElementById('hero-heading');
+      const lead = document.querySelector('.lead');
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const indicators = document.getElementById('indicators');
+      let current = 0, timer, paused = false, delay = 6000;
+
+      slides.forEach((s, i)=>{
+        const dot=document.createElement('button');
+        dot.className='dot'+(i===0?' is-active':'');
+        dot.onclick=()=>{goTo(i,true)};
+        indicators.appendChild(dot);
+      });
+      const dots=Array.from(indicators.children);
+      function render(i){
+        slides.forEach((s,idx)=>s.classList.toggle('is-active',idx===i));
+        dots.forEach((d,idx)=>d.classList.toggle('is-active',idx===i));
+        heading.textContent=slides[i].dataset.title;
+        lead.textContent=slides[i].dataset.sub;
+      }
+      function goTo(i,user){
+        if(i<0) i=slides.length-1;
+        if(i>=slides.length) i=0;
+        current=i;
+        render(i);
+        if(user) pause();
+      }
+      function next(){goTo(current+1,false)}
+      function prev(){goTo(current-1,false)}
+      function start(){stop();timer=setInterval(()=>{if(!paused)next()},delay);}
+      function stop(){clearInterval(timer)}
+      function pause(){paused=true;clearTimeout(window._r);window._r=setTimeout(()=>paused=false,8000)}
+      prevBtn.onclick=()=>{prev();pause()}
+      nextBtn.onclick=()=>{next();pause()}
+      document.addEventListener('keydown',e=>{
+        if(e.key==='ArrowLeft'){prev();pause()}
+        if(e.key==='ArrowRight'){next();pause()}
+      })
+      render(current); start();
+    })();
+  </script>
+</body>
+</html>
